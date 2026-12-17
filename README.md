@@ -12,10 +12,14 @@ ln -s "$PWD" ~/.claude/skills/mysql-workflow
 Then, in a project:
 
 ```bash
-cat ~/.claude/skills/mysql-workflow/templates/envrc.example >> .envrc   # edit the values
-direnv allow
-~/.claude/skills/mysql-workflow/scripts/mysql.sh doctor
+~/.claude/skills/mysql-workflow/scripts/mysql.sh setup    # asks each field, saves to ./.envrc, tests it
 ```
+
+`setup` asks for the host, port, user, password (hidden, or an `op://` 1Password reference), database,
+SSL mode, SSH bastion, Docker container and read-only flag. It saves them to `./.envrc`, offers to add
+`.envrc` to `.gitignore`, runs `direnv allow` and tests the connection. Run it again to change a value:
+Enter keeps the current one. `-c staging setup` sets up a named connection. You can also copy
+`templates/envrc.example` by hand.
 
 ## What it does
 
