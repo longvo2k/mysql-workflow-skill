@@ -1,0 +1,39 @@
+# MySQL / MariaDB connections for the mysql-workflow skill, loaded by direnv.
+# Put this in each PROJECT's .envrc: every project has its own databases.
+# Never commit it: .envrc must be listed in .gitignore. Run "direnv allow" after each edit.
+
+# Load the parent folder's .envrc too (shared helpers and tokens), if you have one.
+source_up
+
+# ---- default connection: used when no -c NAME is given (usually local dev) ----
+export MYSQL_HOST=127.0.0.1
+export MYSQL_PORT=3306
+export MYSQL_USER=root
+export MYSQL_PASSWORD=""
+export MYSQL_DATABASE=myapp_dev
+# export MYSQL_SSL_MODE=REQUIRED          # MySQL client only (DISABLED | REQUIRED | VERIFY_IDENTITY)
+
+# Or the whole connection as one URL (percent-encode special characters in the password):
+# export MYSQL_URL="mysql://user:pass@db.example.com:3306/myapp"
+
+# Database running in Docker (docker compose)? Run the client inside the container instead,
+# so nothing has to be installed here. Host/port are then as seen from inside the container.
+# export MYSQL_DOCKER=myapp-db-1
+
+# ---- named connection "staging": mysql.sh -c staging ... ----
+# Reached through an SSH bastion: the script opens a tunnel for each command and closes it after.
+# HOST is the database host as the bastion sees it.
+# export MYSQL_STAGING_SSH=deploy@bastion.example.com
+# export MYSQL_STAGING_HOST=10.0.1.20
+# export MYSQL_STAGING_PORT=3306
+# export MYSQL_STAGING_USER=readonly
+# export MYSQL_STAGING_PASSWORD="$(op read 'op://Dev/MyApp staging DB/password')"   # from 1Password
+# export MYSQL_STAGING_DATABASE=myapp
+# export MYSQL_STAGING_READONLY=1        # the "write" command is refused on this connection
+
+# ---- named connection "prod": always READONLY=1 ----
+# export MYSQL_PROD_URL="$(op read 'op://Dev/MyApp prod DB/url')"
+# export MYSQL_PROD_READONLY=1
+
+# Use another connection as the default for this folder:
+# export MYSQL_CONNECTION=staging
